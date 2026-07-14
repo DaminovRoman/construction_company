@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TERRA FUNDAMENT — Архитектура, рождённая землёй</title>
+<meta name="description" content="Мы не строим дома поверх земли — мы поднимаем их из неё. TERRA FUNDAMENT: частное строительство домов, которые становятся частью ландшафта на поколения вперёд.">
+<meta name="theme-color" content="#3C3229">
+
+<!-- Open Graph -->
+<meta property="og:title" content="TERRA FUNDAMENT — Архитектура, рождённая землёй">
+<meta property="og:description" content="Частное строительство домов, которые становятся частью ландшафта на поколения вперёд.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "TERRA FUNDAMENT",
+  "description": "Частное строительство домов премиум-класса: от геологии участка до завершённой резиденции.",
+  "areaServed": "RU",
+  "priceRange": "$$$$"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Сколько времени занимает строительство дома?",
+      "acceptedAnswer": { "@type": "Answer", "text": "От геологических изысканий до сдачи резиденции — в среднем 14–20 месяцев, в зависимости от площади и рельефа участка." }
+    },
+    {
+      "@type": "Question",
+      "name": "Вы работаете с уже готовым проектом?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да. Мы можем взять готовый архитектурный проект и адаптировать его к геологии конкретного участка, либо спроектировать дом с нуля." }
+    },
+    {
+      "@type": "Question",
+      "name": "Как вы выбираете материалы?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Каждый материал проходит проверку на трёх уровнях: происхождение породы, поведение при нагрузке, поведение со временем — как материал стареет в конкретном климате." }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================
+   TERRA FUNDAMENT — Design Tokens
+   ============================================ */
+:root {
+  --limestone: #F4F2EC;
+  --ochre: #7A5C3A;
+  --basalt: #2E2E2E;
+  --sandstone: #C9A876;
+  --moss: #5C6B4F;
+  --near-black: #1C1C1B;
+
+  --font-display: 'Libre Caslon Display', 'Georgia', serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --space-unit: 8px;
+
+  /* Single source of truth for the burger's screen-edge offset and
+     size. .hero__nav's right padding is derived FROM these (below),
+     instead of using a second independent clamp() that happened to
+     track closely but wasn't guaranteed to — that mismatch was the
+     root cause of the CTA link and burger overlapping at some widths. */
+  --edge-gap: clamp(20px, 4.5vw, 76px);
+  --burger-size: 48px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--limestone);
+  color: var(--near-black);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ============================================
+   PHOTO FILL — real photographs placed inside
+   existing placeholder blocks (hero, project
+   cards, process visuals, material cards, team
+   photos, interior slides). Sits as the base
+   layer; all existing gradients/overlays/vignettes
+   remain stacked on top for consistent styling. */
+.ph-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero__ground .ph-photo { z-index: 0; }
+.process__visual .ph-photo,
+.interiors__slide .ph-photo { border-radius: inherit; }
+.interiors__slide .ph-photo { z-index: 0; }
+.interiors__slide-label { position: relative; z-index: 1; }
+.material-card__base .ph-photo { position: absolute; inset: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 4px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 80px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  display: block;
+  margin-bottom: 16px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================
+   CORE SAMPLE — signature scroll indicator
+   A vertical soil-core reading, rising as the
+   page is read. Layers are labeled with the
+   construction stage the visitor is currently in.
+   ============================================ */
+.core-sample {
+  position: fixed;
+  right: clamp(20px, 3vw, 48px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 260px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  pointer-events: none;
+}
+
+.core-sample__track {
+  position: relative;
+  width: 7px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(46, 46, 46, 0.18) 0px,
+    rgba(46, 46, 46, 0.18) 7px,
+    rgba(46, 46, 46, 0.08) 7px,
+    rgba(46, 46, 46, 0.08) 14px
+  );
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(46, 46, 46, 0.12);
+}
+
+.core-sample__fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--sandstone), var(--ochre) 55%, var(--basalt));
+  box-shadow: 0 0 12px rgba(122, 92, 58, 0.5);
+  border-radius: 4px;
+  transition: height 0.15s linear;
+}
+
+.core-sample__marker {
+  position: absolute;
+  right: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--basalt);
+  white-space: nowrap;
+  background: rgba(244, 242, 236, 0.9);
+  padding: 4px 9px;
+  border-radius: 2px;
+  transform: translateY(50%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 900px) {
+  .core-sample { display: none; }
+}
+
+/* ============================================
+   HERO — rising from ground texture
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--near-black);
+}
+
+.hero__ground {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 28% 8%, rgba(201, 168, 118, 0.14), transparent 62%),
+    radial-gradient(ellipse 90% 60% at 50% 130%, rgba(122, 92, 58, 0.4), transparent 58%),
+    radial-gradient(ellipse 50% 35% at 78% 22%, rgba(107, 122, 94, 0.1), transparent 65%),
+    linear-gradient(180deg, var(--near-black) 0%, #262626 38%, var(--basalt) 62%, #3d3d3c 100%);
+}
+
+.hero__ground::before {
+  /* second depth pass: strata bands, like sedimentary layers catching light unevenly */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 3px,
+    transparent 38px
+  );
+  opacity: 0.6;
+}
+
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 min(18vw, 220px) rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Slow key-light: a warm source that breathes almost imperceptibly,
+   as if catching a low sun crossing the facade over time — not an
+   obvious animation, an atmosphere. */
+.hero__key-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 40% at 22% 78%, rgba(201, 168, 118, 0.16), transparent 65%);
+  animation: keyLightBreathe 14s ease-in-out infinite;
+}
+
+@keyframes keyLightBreathe {
+  0%, 100% { opacity: 0.7; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(1.5%); }
+}
+
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.hero__beam {
+  position: absolute;
+  top: -10%;
+  left: 60%;
+  width: 40%;
+  height: 120%;
+  opacity: 0;
+  animation: beamFadeIn 3.5s var(--ease-architectural) 0.3s forwards;
+}
+
+.hero__beam__drift {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(200deg, rgba(244, 242, 236, 0.1), transparent 55%);
+  transform: rotate(8deg);
+  will-change: transform;
+}
+
+.hero__beam--secondary {
+  top: -20%;
+  left: -10%;
+  width: 32%;
+  animation-delay: 0.9s;
+}
+
+.hero__beam--secondary .hero__beam__drift {
+  background: linear-gradient(160deg, rgba(201, 168, 118, 0.07), transparent 60%);
+  transform: rotate(-6deg);
+}
+
+@keyframes beamFadeIn {
+  0% { opacity: 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0.85; }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(32px, 6vw, 80px) clamp(24px, 5vw, 80px) clamp(64px, 10vw, 120px);
+  color: var(--limestone);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: heroRise 1.4s var(--ease-architectural) 0.6s forwards;
+}
+
+@keyframes heroRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero__title {
+  font-size: clamp(2.4rem, 6.5vw, 5.2rem);
+  max-width: 16ch;
+  margin-bottom: 28px;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* On narrow screens "Дом начинается там," wraps unpredictably
+   mid-phrase depending on exact viewport width; force the break
+   after "начинается" so the composition is deliberate. On wider
+   screens the phrase fits on one line, so the forced break is
+   switched off. */
+@media (min-width: 480px) {
+  .hero__title-break { display: none; }
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--sandstone);
+  font-weight: 400;
+}
+
+.hero__title .hero__title-line--small {
+  display: block;
+  font-size: 0.62em;
+  letter-spacing: 0.01em;
+  margin-top: 0.15em;
+  opacity: 0.92;
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  max-width: 42ch;
+  color: rgba(244, 242, 236, 0.75);
+  margin-bottom: 48px;
+  font-weight: 400;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 18px 36px;
+  border-radius: 2px;
+  transition: all 0.5s var(--ease-architectural);
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* A single controlled sweep of light on hover — the kind of detail
+   that reads as considered rather than decorative when it appears
+   only once, on intent, instead of looping. */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-architectural);
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+.btn--primary {
+  background: var(--limestone);
+  color: var(--near-black);
+}
+.btn--primary:hover {
+  background: var(--sandstone);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(122, 92, 58, 0.28);
+}
+
+.btn--ghost {
+  border: 1px solid rgba(244, 242, 236, 0.35);
+  color: var(--limestone);
+}
+.btn--ghost:hover {
+  border-color: var(--limestone);
+  background: rgba(244, 242, 236, 0.08);
+  transform: translateY(-2px);
+}
+.btn--ghost::after {
+  background: linear-gradient(115deg, transparent 30%, rgba(244, 242, 236, 0.18) 48%, transparent 66%);
+}
+
+.hero__nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  /* Right padding = burger's own offset + its width + a fixed 16px
+     clearance, calculated from the SAME variables .menu-burger uses
+     for its position. This guarantees the reserved lane is always at
+     least as wide as the burger actually is, at every viewport width
+     — not just at the specific widths that happened to get tested. */
+  padding: 22px calc(var(--edge-gap) + var(--burger-size) + 16px) 22px clamp(24px, 5vw, 80px);
+  background: linear-gradient(180deg, rgba(28, 28, 27, 0.6), transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s var(--ease-soft), border-color 0.4s var(--ease-soft), padding 0.4s var(--ease-soft), backdrop-filter 0.4s var(--ease-soft);
+}
+
+.hero__nav.is-scrolled {
+  background: rgba(28, 28, 27, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(201, 168, 118, 0.15);
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.hero__nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--limestone);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.hero__nav-cta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--limestone);
+  border-bottom: 1px solid rgba(244, 242, 236, 0.4);
+  transition: border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+  white-space: nowrap;
+}
+.hero__nav-cta:hover { border-color: var(--sandstone); color: var(--sandstone); }
+
+/* Below ~640px there isn't room for logo + CTA text + burger on one
+   line without crowding, so the CTA steps aside and lives inside the
+   menu panel instead (already duplicated there as a footer contact
+   link) — only the logo and the single burger control remain. */
+@media (max-width: 640px) {
+  .hero__nav-cta { display: none; }
+}
+
+/* ============================================
+   BURGER MENU
+   Structural note: .menu-burger and .menu-panel are
+   placed as direct siblings of <body>, OUTSIDE .hero__nav
+   and outside any transformed/overflow ancestor. This is
+   deliberate — the recurring bug across prior projects
+   (VERRE, AURELIS, NOCTURNE, CHRONOS FACET) was the burger
+   getting trapped inside a parent's stacking context with a
+   lower z-index. Keeping it at body level as a sibling,
+   never a descendant of .hero or .hero__nav, prevents that
+   trap by construction.
+   ============================================ */
+.menu-burger {
+  position: fixed;
+  top: 12px;
+  right: var(--edge-gap);
+  z-index: 200;
+  width: var(--burger-size);
+  height: var(--burger-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  transition: background 0.35s var(--ease-soft);
+}
+
+.menu-burger:hover {
+  background: rgba(244, 242, 236, 0.08);
+}
+
+.menu-burger__line {
+  width: 24px;
+  height: 1.5px;
+  background: var(--limestone);
+  border-radius: 1px;
+  transition: transform 0.5s var(--ease-architectural), opacity 0.3s var(--ease-soft), background 0.4s ease, width 0.35s var(--ease-soft);
+}
+
+.menu-burger:hover .menu-burger__line:nth-child(2) { width: 24px; }
+
+.hero__nav.is-scrolled ~ .menu-burger .menu-burger__line,
+.menu-burger.is-dark .menu-burger__line {
+  background: var(--limestone);
+}
+
+.menu-burger.is-open .menu-burger__line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.menu-burger.is-open .menu-burger__line:nth-child(2) {
+  opacity: 0;
+}
+.menu-burger.is-open .menu-burger__line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+.menu-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--near-black);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 100px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s var(--ease-architectural), visibility 0s linear 0.6s;
+}
+
+.menu-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s var(--ease-architectural), visibility 0s linear 0s;
+}
+
+.menu-panel__list {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+}
+
+.menu-panel__item {
+  overflow: hidden;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.1);
+}
+
+.menu-panel__link {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: clamp(14px, 2.4vw, 22px) 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  color: var(--limestone);
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.7s var(--ease-architectural), color 0.4s ease;
+}
+
+.menu-panel.is-open .menu-panel__link {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.menu-panel__item:nth-child(1) .menu-panel__link { transition-delay: 0.08s; }
+.menu-panel__item:nth-child(2) .menu-panel__link { transition-delay: 0.14s; }
+.menu-panel__item:nth-child(3) .menu-panel__link { transition-delay: 0.20s; }
+.menu-panel__item:nth-child(4) .menu-panel__link { transition-delay: 0.26s; }
+.menu-panel__item:nth-child(5) .menu-panel__link { transition-delay: 0.32s; }
+.menu-panel__item:nth-child(6) .menu-panel__link { transition-delay: 0.38s; }
+
+.menu-panel__link:hover { color: var(--sandstone); }
+
+.menu-panel__index {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ochre);
+  letter-spacing: 0.05em;
+}
+
+.menu-panel__footer {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(40px, 6vw, 72px);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: rgba(244, 242, 236, 0.5);
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-soft) 0.5s;
+}
+
+.menu-panel.is-open .menu-panel__footer { opacity: 1; }
+
+.menu-panel__footer a { transition: color 0.3s ease; }
+.menu-panel__footer a:hover { color: var(--sandstone); }
+
+body.menu-is-open {
+  overflow: hidden;
+}
+
+/* ============================================
+   SECTION SCAFFOLDING
+   ============================================ */
+.section {
+  padding: clamp(80px, 12vw, 160px) 0;
+  position: relative;
+}
+
+.section--dark {
+  background: var(--basalt);
+  color: var(--limestone);
+}
+.section--dark .eyebrow { color: var(--sandstone); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 1s var(--ease-architectural), transform 1s var(--ease-architectural);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   PHILOSOPHY
+   ============================================ */
+.philosophy__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 6vw, 64px);
+  margin-top: 56px;
+}
+
+@media (min-width: 900px) {
+  .philosophy__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.philosophy__item {
+  border-top: 1px solid rgba(46, 46, 46, 0.2);
+  padding-top: 28px;
+}
+
+.philosophy__item h3 {
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+
+.philosophy__item p {
+  color: rgba(28, 28, 27, 0.7);
+  max-width: 40ch;
+}
+
+.section--dark .philosophy__item {
+  border-top-color: rgba(244, 242, 236, 0.2);
+}
+.section--dark .philosophy__item p {
+  color: rgba(244, 242, 236, 0.65);
+}
+
+.section-heading {
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  max-width: 18ch;
+  letter-spacing: -0.005em;
+  padding-left: 20px;
+  border-left: 2px solid var(--ochre);
+  line-height: 1.22;
+}
+
+.section--dark .section-heading {
+  border-left-color: var(--sandstone);
+}
+
+/* ============================================
+   PROJECTS — geological cross-section on hover
+   ============================================ */
+.projects__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  margin-top: 56px;
+  background: rgba(46, 46, 46, 0.15);
+}
+
+@media (min-width: 768px) {
+  .projects__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.project-card__spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%), rgba(244, 242, 236, 0.1), transparent 70%);
+  transition: opacity 0.4s var(--ease-soft);
+}
+
+.project-card:hover .project-card__spotlight {
+  opacity: 1;
+}
+
+.project-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--basalt);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.6s var(--ease-architectural);
+}
+
+.project-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(201, 168, 118, 0.25);
+}
+
+.project-card__image {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 45% 40% at 20% 12%, rgba(201, 168, 118, 0.14), transparent 62%),
+    linear-gradient(148deg, #46464a 0%, #333335 45%, var(--basalt) 100%);
+  transition: transform 1.2s var(--ease-architectural);
+}
+
+.project-card__silhouette {
+  /* Architectural composition line-work: a horizon and a monolithic
+     volume silhouette, standing in for an actual facade photograph.
+     Hard geometric edges read as "a built structure" to the eye,
+     where a soft gradient reads as "an empty placeholder". */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.project-card__silhouette::before {
+  /* horizon line, roughly at the lower third */
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 32%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 242, 236, 0.18) 20%, rgba(244, 242, 236, 0.18) 80%, transparent);
+}
+
+.project-card__silhouette::after {
+  /* monolithic volume, standing in the right third of the frame */
+  content: '';
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  width: 34%;
+  height: 68%;
+  background: linear-gradient(15deg, rgba(0,0,0,0.4), rgba(0,0,0,0.1) 60%, transparent);
+  clip-path: polygon(0% 100%, 0% 18%, 70% 0%, 100% 8%, 100% 100%);
+}
+
+.project-card__image::after {
+  /* facade-light strata: uneven horizontal bands, like light catching stone coursing */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    rgba(255, 255, 255, 0.025) 2px,
+    transparent 5px,
+    transparent 34px
+  );
+}
+
+.project-card__vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.4), inset 0 -40px 70px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.045);
+}
+
+.project-card__info {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 32px;
+  color: var(--limestone);
+  z-index: 3;
+  background: linear-gradient(0deg, rgba(0,0,0,0.45), transparent);
+}
+
+.project-card__info .eyebrow {
+  color: var(--sandstone);
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+}
+
+.project-card__title {
+  font-size: 1.7rem;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Geological cross-section overlay: revealed on hover,
+   four labeled soil/construction layers rising from the base */
+.cross-section {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cross-section__line {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(244, 242, 236, 0.7) 15%, rgba(244, 242, 236, 0.7) 85%, transparent);
+  box-shadow: 0 0 8px rgba(244, 242, 236, 0.3);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.9s var(--ease-architectural);
+}
+
+.project-card:hover .cross-section__line {
+  transform: scaleY(1);
+}
+
+.cross-section__layer {
+  position: absolute;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 236, 0.85);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.5s var(--ease-soft), transform 0.5s var(--ease-soft);
+  white-space: nowrap;
+}
+
+.project-card:hover .cross-section__layer {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.cross-section__layer:nth-child(1) { bottom: 12%; transition-delay: 0.35s; }
+.cross-section__layer:nth-child(2) { bottom: 38%; transition-delay: 0.5s; }
+.cross-section__layer:nth-child(3) { bottom: 64%; transition-delay: 0.65s; }
+.cross-section__layer:nth-child(4) { bottom: 86%; transition-delay: 0.8s; }
+
+/* Corner registration marks — a small blueprint/surveyor's-mark
+   detail that appears with the cross-section, reinforcing that
+   this card is a measured reading of the site, not a photograph. */
+.project-card__corners {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.project-card__corners span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-soft) 0.2s;
+  pointer-events: none;
+}
+.project-card__corners span::before,
+.project-card__corners span::after {
+  content: '';
+  position: absolute;
+  background: rgba(244, 242, 236, 0.55);
+}
+.project-card__corners span::before { width: 100%; height: 1px; top: 0; left: 0; }
+.project-card__corners span::after { width: 1px; height: 100%; top: 0; left: 0; }
+
+.project-card__corners span:nth-child(1) { top: 14px; left: 14px; }
+.project-card__corners span:nth-child(2) { top: 14px; right: 14px; }
+.project-card__corners span:nth-child(2)::before { left: auto; right: 0; }
+.project-card__corners span:nth-child(2)::after { left: auto; right: 0; }
+.project-card__corners span:nth-child(3) { bottom: 14px; left: 14px; }
+.project-card__corners span:nth-child(3)::before { top: auto; bottom: 0; }
+.project-card__corners span:nth-child(3)::after { top: auto; bottom: 0; }
+.project-card__corners span:nth-child(4) { bottom: 14px; right: 14px; }
+.project-card__corners span:nth-child(4)::before { left: auto; right: 0; top: auto; bottom: 0; }
+.project-card__corners span:nth-child(4)::after { left: auto; right: 0; top: auto; bottom: 0; }
+
+.project-card:hover .project-card__corners span {
+  opacity: 1;
+}
+
+/* ============================================
+   PROCESS — scroll storytelling stages
+   ============================================ */
+.process__stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 56px 0;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.15);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .process__stage { grid-template-columns: 120px 1fr 1fr; gap: 48px; }
+}
+
+.process__stage:last-child { border-bottom: none; }
+
+.process__index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--sandstone);
+  letter-spacing: 0.1em;
+}
+
+.process__stage h3 {
+  font-size: 1.7rem;
+  margin-bottom: 12px;
+}
+
+.process__stage p {
+  color: rgba(244, 242, 236, 0.7);
+  max-width: 48ch;
+}
+
+.process__visual {
+  aspect-ratio: 16/10;
+  background:
+    radial-gradient(ellipse 55% 45% at 20% 20%, rgba(201, 168, 118, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 95%, rgba(0, 0, 0, 0.45), transparent 65%),
+    linear-gradient(145deg, #46464a, #333335 50%, var(--near-black));
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.4);
+}
+
+.process__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(243,237,226,0.06) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 1.4s var(--ease-architectural);
+}
+
+.process__stage.is-visible .process__visual::after {
+  transform: translateX(100%);
+}
+
+/* ============================================
+   MATERIALS — hover to "awaken"
+   ============================================ */
+.materials__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 56px;
+  background: rgba(46, 46, 46, 0.15);
+}
+
+@media (min-width: 768px) {
+  .materials__grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.material-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--limestone);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.material-card__base {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  transition: opacity 0.6s var(--ease-soft), filter 0.6s var(--ease-soft), transform 0.6s var(--ease-soft);
+  filter: saturate(0.7) brightness(1);
+}
+
+.material-card__base::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(112deg, rgba(255,255,255,0.05) 0px, transparent 1.5px, transparent 4px);
+  mix-blend-mode: overlay;
+}
+
+.material-card:hover .material-card__base {
+  opacity: 1;
+  filter: saturate(1.15) brightness(1.05);
+  transform: scale(1.03);
+}
+
+/* Light-catch: a soft highlight following the cursor, as if a hand
+   were tilting the material sample to catch the light — reinforces
+   the "material as biography, judged by how it behaves" framing. */
+.material-card__light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.35), transparent 70%);
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s var(--ease-soft);
+}
+
+.material-card:hover .material-card__light {
+  opacity: 1;
+}
+
+.material-card {
+  box-shadow: inset 0 0 0 1px rgba(46, 46, 46, 0.06);
+  transition: box-shadow 0.5s var(--ease-soft);
+}
+
+.material-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(122, 92, 58, 0.3), 0 12px 30px rgba(28, 28, 27, 0.15);
+}
+
+.material-card--concrete .material-card__base { background: linear-gradient(160deg, #b8b0a2, #8f8779); }
+.material-card--stone .material-card__base { background: linear-gradient(160deg, var(--sandstone), #a3855c); }
+.material-card--wood .material-card__base { background: linear-gradient(160deg, #a97e52, #7a5836); }
+.material-card--glass .material-card__base { background: linear-gradient(160deg, #dce4e0, #b7c4bd); }
+.material-card--metal .material-card__base { background: linear-gradient(160deg, #9a9084, #5f594f); }
+
+.material-card__name {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: white;
+  transform: translateY(4px);
+  opacity: 0.75;
+  transition: transform 0.4s var(--ease-soft), opacity 0.4s var(--ease-soft);
+}
+
+.material-card:hover .material-card__name {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ============================================
+   TEAM
+   ============================================ */
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 4vw, 40px);
+  margin-top: 56px;
+}
+
+@media (min-width: 768px) {
+  .team__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.team-member__photo {
+  aspect-ratio: 3/4;
+  background: linear-gradient(160deg, #9a9a96, var(--basalt));
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+
+.team-member__role {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 4px;
+}
+
+.team-member__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* ============================================
+   INTERIORS — full-bleed panorama transitions
+   ============================================ */
+.interiors {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 0;
+  scrollbar-width: none;
+}
+.interiors::-webkit-scrollbar { display: none; }
+
+.interiors__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  min-height: 80vh;
+  background: linear-gradient(150deg, #3d3d3c, var(--near-black) 70%);
+  display: flex;
+  align-items: flex-end;
+  padding: 48px;
+  position: relative;
+}
+
+.interiors__slide-label {
+  color: var(--limestone);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonial-card {
+  position: relative;
+  padding: 44px 40px 40px;
+  background: var(--limestone);
+  border: 1px solid rgba(46, 46, 46, 0.15);
+  border-left: 2px solid var(--ochre);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '”';
+  position: absolute;
+  top: -0.28em;
+  right: 0.15em;
+  font-family: var(--font-display);
+  font-size: 6.5rem;
+  line-height: 1;
+  color: rgba(122, 92, 58, 0.09);
+  pointer-events: none;
+}
+
+.testimonial-card p {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  max-width: 60ch;
+}
+
+.testimonial-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--ochre);
+  text-transform: uppercase;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq-item {
+  border-bottom: 1px solid rgba(46, 46, 46, 0.15);
+}
+
+.faq-item__question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--limestone);
+}
+
+.faq-item__icon {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--sandstone);
+  transition: transform 0.4s var(--ease-architectural);
+  flex-shrink: 0;
+  margin-left: 24px;
+}
+
+.faq-item.is-open .faq-item__icon { transform: rotate(45deg); }
+
+.faq-item__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease-architectural);
+}
+
+.faq-item__answer-inner {
+  padding-bottom: 28px;
+  color: rgba(244, 242, 236, 0.65);
+  max-width: 60ch;
+}
+
+/* ============================================
+   CTA
+   ============================================ */
+.cta-section {
+  text-align: center;
+  padding: clamp(100px, 14vw, 180px) 0;
+}
+
+.cta-section h2 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  max-width: 18ch;
+  margin: 0 auto 40px;
+}
+
+.cta-section .hero__actions {
+  justify-content: center;
+}
+
+/* ============================================
+   FOOTER / CONTACT
+   ============================================ */
+.footer {
+  padding: 64px 0 40px;
+  border-top: 1px solid rgba(244, 242, 236, 0.15);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+  .footer__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.footer__grid p {
+  color: rgba(244, 242, 236, 0.68);
+  line-height: 1.6;
+}
+
+.footer__grid a {
+  transition: color 0.3s ease;
+}
+.footer__grid a:hover {
+  color: var(--sandstone);
+}
+
+.footer__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sandstone);
+  margin-bottom: 12px;
+}
+
+.footer__bottom {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(244, 242, 236, 0.5);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Utility */
+.mt-lg { margin-top: 56px; }
+.text-muted { color: rgba(28, 28, 27, 0.65); }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     CORE SAMPLE — signature scroll indicator
+     ============================================ -->
+<div class="core-sample" aria-hidden="true">
+  <div class="core-sample__track">
+    <div class="core-sample__fill" id="coreFill"></div>
+  </div>
+  <span class="core-sample__marker" id="coreMarker">Поверхность</span>
+</div>
+
+<nav class="hero__nav">
+  <span class="hero__nav-logo">TERRA FUNDAMENT</span>
+  <a href="#contact" class="hero__nav-cta">Обсудить участок</a>
+</nav>
+
+<button class="menu-burger" id="menuBurger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menuPanel">
+  <span class="menu-burger__line"></span>
+  <span class="menu-burger__line"></span>
+  <span class="menu-burger__line"></span>
+</button>
+
+<div class="menu-panel" id="menuPanel" aria-hidden="true">
+  <ul class="menu-panel__list">
+    <li class="menu-panel__item">
+      <a href="#philosophy" class="menu-panel__link menu-panel__link--js"><span class="menu-panel__index">01</span> Философия</a>
+    </li>
+    <li class="menu-panel__item">
+      <a href="#projects" class="menu-panel__link menu-panel__link--js"><span class="menu-panel__index">02</span> Резиденции</a>
+    </li>
+    <li class="menu-panel__item">
+      <a href="#process" class="menu-panel__link menu-panel__link--js"><span class="menu-panel__index">03</span> Как строится дом</a>
+    </li>
+    <li class="menu-panel__item">
+      <a href="#materials" class="menu-panel__link menu-panel__link--js"><span class="menu-panel__index">04</span> Материалы</a>
+    </li>
+    <li class="menu-panel__item">
+      <a href="#team" class="menu-panel__link menu-panel__link--js"><span class="menu-panel__index">05</span> Команда</a>
+    </li>
+    <li class="menu-panel__item">
+      <a href="#contact" class="menu-panel__link menu-panel__link--js"><span class="menu-panel__index">06</span> Контакты</a>
+    </li>
+  </ul>
+  <div class="menu-panel__footer">
+    <a href="tel:+70000000000" class="menu-panel__link--js">+7 (000) 000-00-00</a>
+    <a href="mailto:studio@terrafundament.ru" class="menu-panel__link--js">studio@terrafundament.ru</a>
+  </div>
+</div>
+
+<!-- ============================================
+     1. HERO
+     ============================================ -->
+<header class="hero" data-layer="Поверхность">
+  <div class="hero__ground"></div>
+  <div class="hero__key-light"></div>
+  <div class="hero__grain"></div>
+  <div class="hero__beam"><div class="hero__beam__drift"></div></div>
+  <div class="hero__beam hero__beam--secondary"><div class="hero__beam__drift"></div></div>
+  <div class="hero__vignette"></div>
+  <div class="hero__content">
+    <h1 class="hero__title">Дом начинается<br class="hero__title-break">там,<span class="hero__title-line--small">где заканчивается <em>земля</em>.</span></h1>
+    <p class="hero__subtitle">Мы поднимаем резиденции из геологии конкретного участка — а не ставим типовой проект поверх любого грунта.</p>
+    <div class="hero__actions">
+      <a href="#projects" class="btn btn--primary">Смотреть резиденции</a>
+      <a href="#contact" class="btn btn--ghost">Обсудить участок</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================
+     2. PHILOSOPHY
+     ============================================ -->
+<section class="section" id="philosophy" data-layer="Порода">
+  <div class="container">
+    <span class="eyebrow reveal">Философия</span>
+    <h2 class="section-heading reveal">Мы не проектируем фасад. Мы читаем участок.</h2>
+    <div class="philosophy__grid">
+      <div class="philosophy__item reveal">
+        <h3>Геология прежде эскиза</h3>
+        <p class="text-muted">Прежде чем нарисовать линию фасада, мы поднимаем керн грунта. Несущая порода определяет форму дома раньше, чем это делает архитектор.</p>
+      </div>
+      <div class="philosophy__item reveal">
+        <h3>Материал как биография</h3>
+        <p class="text-muted">Камень выбирается не по каталогу, а по происхождению: где добыт, как ведёт себя под нагрузкой, как стареет в вашем климате через двадцать лет.</p>
+      </div>
+      <div class="philosophy__item reveal">
+        <h3>Доверие строится до подписи</h3>
+        <p class="text-muted">Вы видите отчёт об изысканиях, инженерный расчёт и смету материалов раньше, чем мы предложим договор.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     3. PROJECTS — geological cross-section on hover
+     ============================================ -->
+<section class="section section--dark" id="projects" data-layer="Фундамент">
+  <div class="container">
+    <span class="eyebrow reveal">Резиденции</span>
+    <h2 class="section-heading reveal">Каждый дом стоит на своём участке — и ни на каком другом.</h2>
+    <div class="projects__grid mt-lg">
+
+      <div class="project-card reveal">
+        <div class="project-card__image"><img class="ph-photo" src="img/1.jpg" alt="Дом на склоне"></div>
+        <div class="project-card__silhouette"></div>
+        <div class="project-card__vignette"></div>
+        <div class="project-card__spotlight"></div>
+        <div class="project-card__corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        
+        <div class="project-card__info">
+          <span class="eyebrow">Резиденция №04</span>
+          <h3 class="project-card__title">Дом на склоне</h3>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__image"><img class="ph-photo" src="img/2.jpg" alt="Дом у воды"></div>
+        <div class="project-card__silhouette"></div>
+        <div class="project-card__vignette"></div>
+        <div class="project-card__spotlight"></div>
+        <div class="project-card__corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        
+        <div class="project-card__info">
+          <span class="eyebrow">Резиденция №07</span>
+          <h3 class="project-card__title">Дом у воды</h3>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__image"><img class="ph-photo" src="img/3.jpg" alt="Дом в сосновом лесу"></div>
+        <div class="project-card__silhouette"></div>
+        <div class="project-card__vignette"></div>
+        <div class="project-card__spotlight"></div>
+        <div class="project-card__corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        
+        <div class="project-card__info">
+          <span class="eyebrow">Резиденция №11</span>
+          <h3 class="project-card__title">Дом в сосновом лесу</h3>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__image"><img class="ph-photo" src="img/4.jpg" alt="Дом над обрывом"></div>
+        <div class="project-card__silhouette"></div>
+        <div class="project-card__vignette"></div>
+        <div class="project-card__spotlight"></div>
+        <div class="project-card__corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        
+        <div class="project-card__info">
+          <span class="eyebrow">Резиденция №02</span>
+          <h3 class="project-card__title">Дом над обрывом</h3>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     4. PROCESS — scroll storytelling
+     ============================================ -->
+<section class="section section--dark" id="process" data-layer="Каркас">
+  <div class="container">
+    <span class="eyebrow reveal">Как строится дом</span>
+    <h2 class="section-heading reveal">Семь стадий, ни одна из которых не пропускается.</h2>
+
+    <div class="mt-lg">
+      <div class="process__stage reveal">
+        <span class="process__index">01</span>
+        <div>
+          <h3>Участок</h3>
+          <p>Топография, инсоляция, роза ветров, соседняя застройка — до того, как нарисована первая линия.</p>
+        </div>
+        <div class="process__visual"><img class="ph-photo" src="img/5.jpg" alt="Участок"></div>
+      </div>
+      <div class="process__stage reveal">
+        <span class="process__index">02</span>
+        <div>
+          <h3>Проектирование</h3>
+          <p>Архитектурная концепция рождается из ограничений участка, а не накладывается поверх них.</p>
+        </div>
+        <div class="process__visual"><img class="ph-photo" src="img/6.jpg" alt="Проектирование"></div>
+      </div>
+      <div class="process__stage reveal">
+        <span class="process__index">03</span>
+        <div>
+          <h3>Фундамент</h3>
+          <p>Геологические изыскания определяют тип фундамента: свайный, плитный или монолитный.</p>
+        </div>
+        <div class="process__visual"><img class="ph-photo" src="img/7.jpg" alt="Фундамент"></div>
+      </div>
+      <div class="process__stage reveal">
+        <span class="process__index">04</span>
+        <div>
+          <h3>Каркас</h3>
+          <p>Несущая структура — сталь, клеёный брус или монолитный бетон — в зависимости от нагрузки и климата.</p>
+        </div>
+        <div class="process__visual"><img class="ph-photo" src="img/8.jpg" alt="Каркас"></div>
+      </div>
+      <div class="process__stage reveal">
+        <span class="process__index">05</span>
+        <div>
+          <h3>Инженерия</h3>
+          <p>Вентиляция, отопление, электрика и слаботочные системы проектируются как единый организм дома.</p>
+        </div>
+        <div class="process__visual"><img class="ph-photo" src="img/9.jpg" alt="Инженерия"></div>
+      </div>
+      <div class="process__stage reveal">
+        <span class="process__index">06</span>
+        <div>
+          <h3>Отделка</h3>
+          <p>Каждая поверхность выбрана с учётом того, как она будет выглядеть через десять лет использования.</p>
+        </div>
+        <div class="process__visual"><img class="ph-photo" src="img/10.jpg" alt="Отделка"></div>
+      </div>
+      <div class="process__stage reveal">
+        <span class="process__index">07</span>
+        <div>
+          <h3>Ландшафт</h3>
+          <p>Дом завершается не стенами, а тем, как он встречается с землёй вокруг себя.</p>
+        </div>
+        <div class="process__visual"><img class="ph-photo" src="img/11.jpg" alt="Ландшафт"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     5. MATERIALS
+     ============================================ -->
+<section class="section" id="materials" data-layer="Отделка">
+  <div class="container">
+    <span class="eyebrow reveal">Материалы</span>
+    <h2 class="section-heading reveal">Наведите — и материал оживает.</h2>
+    <div class="materials__grid mt-lg">
+      <div class="material-card material-card--concrete reveal">
+        <div class="material-card__base"><img class="ph-photo" src="img/12.jpg" alt="Бетон"></div>
+        <div class="material-card__light"></div>
+        <span class="material-card__name">Бетон</span>
+      </div>
+      <div class="material-card material-card--stone reveal">
+        <div class="material-card__base"><img class="ph-photo" src="img/13.jpg" alt="Камень"></div>
+        <div class="material-card__light"></div>
+        <span class="material-card__name">Камень</span>
+      </div>
+      <div class="material-card material-card--wood reveal">
+        <div class="material-card__base"><img class="ph-photo" src="img/14.jpg" alt="Дерево"></div>
+        <div class="material-card__light"></div>
+        <span class="material-card__name">Дерево</span>
+      </div>
+      <div class="material-card material-card--glass reveal">
+        <div class="material-card__base"><img class="ph-photo" src="img/15.jpg" alt="Стекло"></div>
+        <div class="material-card__light"></div>
+        <span class="material-card__name">Стекло</span>
+      </div>
+      <div class="material-card material-card--metal reveal">
+        <div class="material-card__base"><img class="ph-photo" src="img/16.jpg" alt="Металл"></div>
+        <div class="material-card__light"></div>
+        <span class="material-card__name">Металл</span>
+      </div>
+      <div class="material-card reveal">
+        <div class="material-card__base"><img class="ph-photo" src="img/17.jpg" alt="Материал"></div>
+        <div class="material-card__light"></div>
+        <span class="material-card__name">Детали</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     6. TEAM
+     ============================================ -->
+<section class="section section--dark" id="team" data-layer="Инженерия">
+  <div class="container">
+    <span class="eyebrow reveal">Команда</span>
+    <h2 class="section-heading reveal">Люди, которые отвечают за каждый слой дома.</h2>
+    <div class="team__grid mt-lg">
+      <div class="team-member reveal">
+        <div class="team-member__photo" style="position:relative;overflow:hidden;"><img class="ph-photo" src="img/18.jpg" alt="И. Соколова"></div>
+        <span class="team-member__role">Главный архитектор</span>
+        <h3 class="team-member__name">И. Соколова</h3>
+      </div>
+      <div class="team-member reveal">
+        <div class="team-member__photo" style="position:relative;overflow:hidden;"><img class="ph-photo" src="img/19.jpg" alt="А. Кремнёв"></div>
+        <span class="team-member__role">Инженер-геолог</span>
+        <h3 class="team-member__name">А. Кремнёв</h3>
+      </div>
+      <div class="team-member reveal">
+        <div class="team-member__photo" style="position:relative;overflow:hidden;"><img class="ph-photo" src="img/20.jpg" alt="Д. Ортенко"></div>
+        <span class="team-member__role">Руководитель проекта</span>
+        <h3 class="team-member__name">Д. Ортенко</h3>
+      </div>
+      <div class="team-member reveal">
+        <div class="team-member__photo" style="position:relative;overflow:hidden;"><img class="ph-photo" src="img/21.jpg" alt="М. Веретенникова"></div>
+        <span class="team-member__role">Дизайнер интерьеров</span>
+        <h3 class="team-member__name">М. Веретенникова</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     7. INTERIORS — panoramic transitions
+     ============================================ -->
+<section id="interiors" data-layer="Интерьер">
+  <div class="interiors">
+    <div class="interiors__slide">
+      <img class="ph-photo" src="img/22.jpg" alt="Гостиная — Резиденция №04">
+      <span class="interiors__slide-label">Гостиная — Резиденция №04</span>
+    </div>
+    <div class="interiors__slide">
+      <img class="ph-photo" src="img/23.jpg" alt="Кухня — Резиденция №07">
+      <span class="interiors__slide-label">Кухня — Резиденция №07</span>
+    </div>
+    <div class="interiors__slide">
+      <img class="ph-photo" src="img/24.jpg" alt="Спальня — Резиденция №11">
+      <span class="interiors__slide-label">Спальня — Резиденция №11</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     8. TESTIMONIALS
+     ============================================ -->
+<section class="section" id="testimonials" data-layer="Годы спустя">
+  <div class="container">
+    <span class="eyebrow reveal">Владельцы</span>
+    <h2 class="section-heading reveal">Дома, которым больше пяти лет.</h2>
+    <div class="mt-lg">
+      <div class="testimonial-card reveal">
+        <p>«Через три зимы после сдачи я всё ещё нахожу детали, о которых мы говорили на этапе геологии участка. Дом ведёт себя ровно так, как нам объяснили на старте».</p>
+        <span class="testimonial-card__meta">Резиденция №04, владение — 3 года</span>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>«Дом стоит у воды и ни разу не показал трещины на фундаменте — притом что сосед, строивший позже нас, столкнулся с проблемой на похожем участке».</p>
+        <span class="testimonial-card__meta">Резиденция №07, владение — 5 лет</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     9. FAQ
+     ============================================ -->
+<section class="section section--dark" id="faq" data-layer="Вопросы">
+  <div class="container">
+    <span class="eyebrow reveal">Вопросы</span>
+    <h2 class="section-heading reveal">Коротко о главном.</h2>
+    <div class="mt-lg" style="max-width: 760px;">
+      <div class="faq-item reveal">
+        <button class="faq-item__question" aria-expanded="false">
+          Сколько времени занимает строительство дома?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">От геологических изысканий до сдачи резиденции — в среднем 14–20 месяцев, в зависимости от площади и рельефа участка.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-item__question" aria-expanded="false">
+          Вы работаете с уже готовым проектом?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">Да. Мы можем взять готовый архитектурный проект и адаптировать его к геологии конкретного участка, либо спроектировать дом с нуля.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-item__question" aria-expanded="false">
+          Как вы выбираете материалы?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">Каждый материал проходит проверку на трёх уровнях: происхождение породы, поведение при нагрузке, поведение со временем — как материал стареет в конкретном климате.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     10. CTA
+     ============================================ -->
+<section class="section cta-section" id="cta" data-layer="Начало">
+  <div class="container">
+    <span class="eyebrow reveal">Начало</span>
+    <h2 class="reveal">Ваш дом начинается с одного разговора об участке.</h2>
+    <div class="hero__actions reveal">
+      <a href="#contact" class="btn btn--primary" style="background: var(--near-black); color: var(--limestone);">Запланировать встречу</a>
+      <a href="#contact" class="btn btn--ghost" style="border-color: rgba(42,36,32,0.35); color: var(--near-black);">Получить консультацию</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     11. FOOTER / CONTACT
+     ============================================ -->
+<footer class="footer section--dark" id="contact" data-layer="Контакты">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__label">Студия</div>
+        <p>TERRA FUNDAMENT<br>Архитектурно-строительное бюро</p>
+      </div>
+      <div>
+        <div class="footer__label">Контакты</div>
+        <p><a href="tel:+70000000000">+7 (000) 000-00-00</a><br><a href="mailto:studio@terrafundament.ru">studio@terrafundament.ru</a></p>
+      </div>
+      <div>
+        <div class="footer__label">Офис</div>
+        <p>Москва<br>По записи</p>
+      </div>
+      <div>
+        <div class="footer__label">Соцсети</div>
+        <p>Instagram<br>Telegram</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 TERRA FUNDAMENT</span>
+      <span>Архитектура, рождённая землёй</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================
+  // NAV — solid background once past hero
+  // ============================================
+  var navEl = document.querySelector('.hero__nav');
+  var heroEl = document.querySelector('.hero');
+
+  function updateNav() {
+    if (!navEl || !heroEl) return;
+    var heroBottom = heroEl.offsetTop + heroEl.offsetHeight - 80;
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (scrollTop > heroBottom) {
+      navEl.classList.add('is-scrolled');
+    } else {
+      navEl.classList.remove('is-scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // ============================================
+  // LIVING STILLNESS — near-imperceptible parallax drift
+  // on hero depth layers, driven by pointer position.
+  // The goal is not a visible animation but the sense that
+  // the frame is a held camera shot, not a static graphic.
+  // ============================================
+  var heroGroundEl = document.querySelector('.hero__ground');
+  var heroBeamEls = document.querySelectorAll('.hero__beam');
+  var pointerX = 0.5, pointerY = 0.5;
+  var currentX = 0.5, currentY = 0.5;
+
+  function onPointerMove(e) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    pointerX = e.clientX / vw;
+    pointerY = e.clientY / vh;
+  }
+
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+  function driftLoop() {
+    // ease toward pointer target very slowly — the slowness IS the effect
+    currentX += (pointerX - currentX) * 0.02;
+    currentY += (pointerY - currentY) * 0.02;
+
+    var offsetX = (currentX - 0.5) * 14; // max ~7px travel
+    var offsetY = (currentY - 0.5) * 10;
+
+    if (heroGroundEl) {
+      heroGroundEl.style.transform = 'translate(' + (offsetX * 0.4) + 'px, ' + (offsetY * 0.4) + 'px) scale(1.03)';
+    }
+    heroBeamEls.forEach(function(beam, i) {
+      var drift = beam.querySelector('.hero__beam__drift');
+      if (!drift) return;
+      var depth = i === 0 ? 1 : 1.6;
+      var baseRotate = beam.classList.contains('hero__beam--secondary') ? -6 : 8;
+      drift.style.transform = 'rotate(' + baseRotate + 'deg) translate(' + (offsetX * depth) + 'px, ' + (offsetY * depth) + 'px)';
+    });
+
+    requestAnimationFrame(driftLoop);
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    requestAnimationFrame(driftLoop);
+  }
+
+  // ============================================
+  // CARD SPOTLIGHT — cursor-tracked light on project
+  // and material cards, via CSS custom properties so
+  // the radial gradient in .project-card__spotlight /
+  // .material-card__base follows the pointer directly
+  // (no rAF needed, the browser handles the paint).
+  // ============================================
+  var spotlightCards = document.querySelectorAll('.project-card, .material-card');
+  spotlightCards.forEach(function(card) {
+    card.addEventListener('pointermove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var mx = ((e.clientX - rect.left) / rect.width) * 100;
+      var my = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', mx + '%');
+      card.style.setProperty('--my', my + '%');
+    }, { passive: true });
+  });
+
+  // ============================================
+  // BURGER MENU — open/close, focus trap basics, Escape to close
+  // ============================================
+  var burgerBtn = document.getElementById('menuBurger');
+  var menuPanel = document.getElementById('menuPanel');
+  var menuLinks = document.querySelectorAll('.menu-panel__link--js');
+
+  function openMenu() {
+    burgerBtn.classList.add('is-open');
+    menuPanel.classList.add('is-open');
+    document.body.classList.add('menu-is-open');
+    burgerBtn.setAttribute('aria-expanded', 'true');
+    menuPanel.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMenu() {
+    burgerBtn.classList.remove('is-open');
+    menuPanel.classList.remove('is-open');
+    document.body.classList.remove('menu-is-open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+    menuPanel.setAttribute('aria-hidden', 'true');
+  }
+
+  if (burgerBtn && menuPanel) {
+    burgerBtn.addEventListener('click', function() {
+      var isOpen = menuPanel.classList.contains('is-open');
+      if (isOpen) { closeMenu(); } else { openMenu(); }
+    });
+
+    menuLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        closeMenu();
+      });
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && menuPanel.classList.contains('is-open')) {
+        closeMenu();
+      }
+    });
+  }
+
+  // ============================================
+  // CORE SAMPLE — scroll progress + active layer label
+  // ============================================
+  var coreFill = document.getElementById('coreFill');
+  var coreMarker = document.getElementById('coreMarker');
+  var layerSections = Array.prototype.slice.call(document.querySelectorAll('[data-layer]'));
+
+  function updateCoreSample() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    if (coreFill) coreFill.style.height = progress + '%';
+    if (coreMarker) coreMarker.style.bottom = progress + '%';
+
+    // find the section currently crossing the viewport center
+    var viewCenter = scrollTop + window.innerHeight * 0.4;
+    var current = layerSections[0];
+    for (var i = 0; i < layerSections.length; i++) {
+      if (layerSections[i].offsetTop <= viewCenter) current = layerSections[i];
+    }
+    if (coreMarker && current) coreMarker.textContent = current.getAttribute('data-layer');
+  }
+
+  window.addEventListener('scroll', updateCoreSample, { passive: true });
+  updateCoreSample();
+
+  // ============================================
+  // REVEAL ON SCROLL — Intersection Observer
+  // ============================================
+  var revealEls = document.querySelectorAll('.reveal');
+  var stageEls = document.querySelectorAll('.process__stage');
+
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach(function(el) { revealObserver.observe(el); });
+    stageEls.forEach(function(el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function(el) { el.classList.add('is-visible'); });
+    stageEls.forEach(function(el) { el.classList.add('is-visible'); });
+  }
+
+  // ============================================
+  // FAQ ACCORDION
+  // ============================================
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item) {
+    var question = item.querySelector('.faq-item__question');
+    var answer = item.querySelector('.faq-item__answer');
+    var inner = item.querySelector('.faq-item__answer-inner');
+
+    question.addEventListener('click', function() {
+      var isOpen = item.classList.contains('is-open');
+
+      faqItems.forEach(function(other) {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-item__answer').style.maxHeight = null;
+        other.querySelector('.faq-item__question').setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.classList.add('is-open');
+        answer.style.maxHeight = inner.offsetHeight + 40 + 'px';
+        question.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
